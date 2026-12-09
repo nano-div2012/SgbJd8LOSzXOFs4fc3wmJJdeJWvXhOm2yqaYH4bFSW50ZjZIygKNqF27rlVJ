@@ -1,11 +1,706 @@
+Simpan sebagai "index.html".
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIO AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --bg: #111116;
+    --panel: #1c1c24;
+    --text: #ffffff;
+    --muted: #9999aa;
+    --border: #30303b;
+    --accent: #8957ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    color: inherit;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 265px;
+    background: var(--panel);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    transition: .3s;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #a77aff;
+    margin-bottom: 25px;
+}
+
+.side-btn {
+    background: #292933;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    text-align: left;
+    width: 100%;
+}
+
+.side-btn:hover {
+    background: #3b3152;
+}
+
+.history-title {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover,
+.history-item.active {
+    background: #34313e;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    height: 65px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-btn {
+    background: transparent;
+    font-size: 23px;
+    display: none;
+}
+
+select {
+    background: #292933;
+    color: white;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.welcome {
+    text-align: center;
+    margin-top: 15vh;
+}
+
+.welcome h1 {
+    color: #a77aff;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.message {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #49318a;
+    width: fit-content;
+    max-width: 85%;
+    margin-right: max(calc((100% - 800px) / 2), 0px);
+    margin-left: auto;
+}
+
+.ai {
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.copy-btn {
+    background: #33333e;
+    padding: 7px 12px;
+    border-radius: 7px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+/* INPUT */
+
+.input-area {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 15px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--text);
+    border: none;
+    outline: none;
+    resize: none;
+    height: 45px;
+    padding: 12px 5px;
+    font-size: 15px;
+}
+
+.icon-btn {
+    background: #30303b;
+    padding: 11px;
+    border-radius: 9px;
+}
+
+.send-btn {
+    background: var(--accent);
+    padding: 12px 16px;
+    border-radius: 10px;
+}
+
+.file-label {
+    color: #b99aff;
+    font-size: 12px;
+    margin: 6px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* LIGHT MODE */
+
+body.light {
+    --bg: #f4f4f8;
+    --panel: #ffffff;
+    --text: #22222b;
+    --muted: #777788;
+    --border: #ddddE8;
+}
+
+body.light select,
+body.light .side-btn,
+body.light .icon-btn,
+body.light .copy-btn {
+    background: #eeeeF5;
+    color: #222;
+}
+
+body.light .user {
+    color: white;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: -280px;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .chat {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    select {
+        max-width: 145px;
+    }
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">✦ GIO AI</div>
+
+    <button class="side-btn" onclick="newChat()">
+        ＋ Chat Baru
+    </button>
+
+    <button class="side-btn" onclick="clearHistory()">
+        🗑 Hapus Riwayat
+    </button>
+
+    <button class="side-btn" onclick="toggleTheme()">
+        🌙 Ganti Tema
+    </button>
+
+    <button class="side-btn" onclick="exportChat()">
+        📥 Download Chat
+    </button>
+
+    <div class="history-title">RIWAYAT CHAT</div>
+
+    <div class="history" id="history"></div>
+
+    <div class="sidebar-bottom">
+        <button class="side-btn" onclick="aboutApp()">
+            ℹ Tentang GIO AI
+        </button>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div class="top-left">
+            <button class="menu-btn"
+            onclick="toggleSidebar()">☰</button>
+
+            <b>GIO AI</b>
+        </div>
+
+        <select id="model">
+            <option value="demo">GIO AI</option>
+            <option value="gpt">ChatGPT</option>
+            <option value="gemini">Gemini</option>
+            <option value="claude">Claude</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="llama">Llama</option>
+            <option value="mistral">Mistral</option>
+        </select>
+
+    </header>
+
+    <section class="chat" id="chat">
+
+        <div class="welcome">
+            <h1>Halo! Saya GIO AI 👋</h1>
+            <h2>Apa yang bisa saya bantu?</h2>
+            <p>Teman AI untuk semua kebutuhanmu.</p>
+        </div>
+
+    </section>
+
+    <footer class="input-area">
+
+        <div id="fileName" class="file-label"></div>
+
+        <div class="input-box">
+
+            <input type="file" id="fileInput"
+            hidden onchange="showFile()"
+            accept="image/*,.pdf,.txt,.doc,.docx">
+
+            <button class="icon-btn"
+            onclick="document.getElementById('fileInput').click()">
+                ＋
+            </button>
+
+            <textarea id="prompt"
+            placeholder="Tanyakan sesuatu kepada GIO..."
+            onkeydown="handleEnter(event)"></textarea>
+
+            <button class="icon-btn"
+            onclick="voiceInput()">🎤</button>
+
+            <button class="send-btn"
+            onclick="sendMessage()">➤</button>
+
+        </div>
+
+        <div class="note">
+            GIO AI dapat membuat kesalahan. Periksa informasi penting.
+        </div>
+
+    </footer>
+
+</main>
+</div>
+
+<script>
+
+let currentChat = [];
+let conversations = [];
+let currentId = null;
+let selectedFile = null;
+
+function newChat() {
+    currentChat = [];
+    currentId = null;
+    renderChat();
+    loadHistory();
+    closeSidebar();
+}
+
+function sendMessage() {
+
+    let input = document.getElementById("prompt");
+    let text = input.value.trim();
+
+    if(!text) return;
+
+    currentChat.push({
+        role: "user",
+        text: text
+    });
+
+    input.value = "";
+
+    renderChat();
+
+    let model = document.getElementById("model").value;
+
+    setTimeout(() => {
+
+        let answer = getAnswer(text, model);
+
+        currentChat.push({
+            role: "ai",
+            text: answer
+        });
+
+        renderChat();
+        saveHistory();
+
+    }, 500);
+
+    saveHistory();
+}
+
+function getAnswer(text, model) {
+
+    const names = {
+        demo: "GIO AI",
+        gpt: "ChatGPT",
+        gemini: "Gemini",
+        claude: "Claude",
+        deepseek: "DeepSeek",
+        llama: "Llama",
+        mistral: "Mistral"
+    };
+
+    return "Halo! Saya " + names[model] +
+    " melalui GIO AI.\n\n" +
+    "Pesan kamu: " + text +
+    "\n\nMode demonstrasi sedang aktif. " +
+    "Hubungkan API resmi penyedia AI untuk mendapatkan jawaban AI sungguhan.";
+}
+
+function renderChat() {
+
+    let chat = document.getElementById("chat");
+    chat.innerHTML = "";
+
+    if(currentChat.length === 0) {
+        chat.innerHTML = `
+        <div class="welcome">
+            <h1>Halo! Saya GIO AI 👋</h1>
+            <h2>Apa yang bisa saya bantu?</h2>
+            <p>Teman AI untuk semua kebutuhanmu.</p>
+        </div>`;
+        return;
+    }
+
+    currentChat.forEach(msg => {
+
+        let div = document.createElement("div");
+        div.className = "message " +
+        (msg.role === "user" ? "user" : "ai");
+
+        let content = document.createElement("div");
+        content.textContent = msg.text;
+        div.appendChild(content);
+
+        if(msg.role === "ai") {
+            let copy = document.createElement("button");
+            copy.className = "copy-btn";
+            copy.textContent = "📋 Salin";
+
+            copy.onclick = () => {
+                navigator.clipboard.writeText(msg.text);
+                copy.textContent = "Tersalin!";
+            };
+
+            div.appendChild(copy);
+        }
+
+        chat.appendChild(div);
+
+    });
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function saveHistory() {
+
+    if(!currentId) currentId = Date.now();
+
+    let all = JSON.parse(
+        localStorage.getItem("gio_history") || "[]"
+    );
+
+    let index = all.findIndex(x => x.id === currentId);
+
+    let data = {
+        id: currentId,
+        messages: currentChat
+    };
+
+    if(index >= 0) {
+        all[index] = data;
+    } else {
+        all.unshift(data);
+    }
+
+    localStorage.setItem("gio_history",
+        JSON.stringify(all));
+
+    loadHistory();
+}
+
+function loadHistory() {
+
+    let all = JSON.parse(
+        localStorage.getItem("gio_history") || "[]"
+    );
+
+    conversations = all;
+
+    let history = document.getElementById("history");
+    history.innerHTML = "";
+
+    all.forEach(item => {
+
+        let div = document.createElement("div");
+        div.className = "history-item";
+
+        div.textContent =
+        item.messages[0]?.text.substring(0,35) || "Chat Baru";
+
+        if(item.id === currentId) {
+            div.classList.add("active");
+        }
+
+        div.onclick = () => {
+            currentId = item.id;
+            currentChat = [...item.messages];
+            renderChat();
+            loadHistory();
+            closeSidebar();
+        };
+
+        history.appendChild(div);
+    });
+}
+
+function clearHistory() {
+
+    if(!confirm("Yakin ingin menghapus semua riwayat?"))
+    return;
+
+    localStorage.removeItem("gio_history");
+
+    currentChat = [];
+    currentId = null;
+
+    renderChat();
+    loadHistory();
+}
+
+function showFile() {
+
+    selectedFile =
+    document.getElementById("fileInput").files[0];
+
+    document.getElementById("fileName").textContent =
+    selectedFile ? "📎 " + selectedFile.name : "";
+
+}
+
+function voiceInput() {
+
+    const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition) {
+        alert("Browser tidak mendukung input suara.");
+        return;
+    }
+
+    let recognition = new SpeechRecognition();
+    recognition.lang = "id-ID";
+
+    recognition.onresult = event => {
+        document.getElementById("prompt").value =
+        event.results[0][0].transcript;
+    };
+
+    recognition.start();
+}
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem("gio_theme",
+        document.body.classList.contains("light")
+        ? "light" : "dark");
+}
+
+function exportChat() {
+
+    let text = currentChat.map(m =>
+        (m.role === "user" ? "Kamu: " : "GIO AI: ")
+        + m.text
+    ).join("\n\n");
+
+    let blob = new Blob([text], {
+        type: "text/plain"
+    });
+
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "GIO-AI-Chat.txt";
+    a.click();
+
+    URL.revokeObjectURL(a.href);
+}
+
+function handleEnter(event) {
+
+    if(event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+    }
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar")
+    .classList.toggle("open");
+}
+
+function closeSidebar() {
+    document.getElementById("sidebar")
+    .classList.remove("open");
+}
+
+function aboutApp() {
+    alert("GIO AI\nAll AI in One Place\nVersi 1.0");
+}
+
+window.onload = () => {
+
+    if(localStorage.getItem("gio_theme") === "light") {
+        document.body.classList.add("light");
+    }
+
+    loadHistory();
+};
+
+</script>
+
 </body>
 </html>
